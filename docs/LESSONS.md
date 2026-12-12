@@ -45,6 +45,43 @@ A how-to guide's `- [ ]` list is a method, not open work. The import now skips f
 **An Atlassian connector on the old endpoint can fail.**
 Atlassian's `/v1/mcp` endpoint is deprecated (removal 2027-03-01). If Jira calls fail with "We are having trouble completing this action", remove the connector and add the official Atlassian one again (it uses `https://mcp.atlassian.com/v2/mcp`), then sign in.
 
+**Tool names change between Atlassian MCP versions.**
+Our Jira guide used the old server's names (`getVisibleJiraProjects`, `addCommentToJiraIssue`, `getTransitionsForJiraIssue`). The official v2 server keeps about a dozen primary tools and puts the rest behind `discover` + `executeRead` / `executeWrite` (for example `listJiraProjects`, `createJiraIssueLink`). `createJiraIssue` takes `issueType`, not `issueTypeName`.
+→ If a tool name isn't found, call `discover` with the goal ("list jira projects") and use the name it returns.
+
+**Jira moves no longer need a transition lookup.**
+`transitionJiraIssue` takes `targetStatus: {name: "Done"}` and returns the status the card landed in.
+
+## Jira
+
+**"GitHub for Jira" is now "GitHub for Atlassian".**
+Search for the new name in **Apps > Explore more apps**. Old guides and Marketplace links still use the old name.
+
+**The agent can't create Jira Automation rules.**
+The Atlassian MCP server (v2, December 2026) has no automation operations: `discover` finds nothing to create or list rules. So the "PR merged → Done" rule is a manual step, or the agent moves the card itself after the merge (the **Move** step).
+
+**No automation template covers pull requests.**
+We looked for a "PR merged" template and found none. Build the rule from scratch: **Space settings > Automation > Create flow > from scratch**, trigger **Pull request merged**, action **Transition work item > Done**, then rename and **Enable**.
+
+**The rule editor can add a condition you didn't ask for.**
+After we picked the trigger, the editor added a **Work item fields condition**. Delete it before you add the action.
+
+**The DVCS accounts page is a dead end for GitHub.**
+**Settings > Applications > DVCS accounts** only offers "Link Bitbucket Cloud workspace". Use the small **Linking a GitHub.com account?** link, or go straight to **Apps > Explore more apps > GitHub for Atlassian**.
+
+**Jira now says "spaces" for projects.**
+Menus read **Space settings**, not **Project settings**. Guides written before 2025 use the old word.
+
+**It works within seconds once set up.**
+Our Jira test PR had `AR-1` in the branch, commit, and title. On merge, the card showed the PR and moved to Done 5 seconds later. The change log named **Automation for Jira** as the author, which proves the rule did it and not a person.
+→ Check the card's change log after the first merge, not only its status.
+
+**Jira shows your CI runs on the card too.**
+GitHub for Atlassian also sent our two GitHub Actions runs to the card's Development panel. Nothing to set up.
+
+**Jira labels can't have spaces.**
+An Area like `Fit map` must be written `Fit-map` as a Jira label.
+
 ## Repo hygiene
 
 **Check the repo name before you push.**
