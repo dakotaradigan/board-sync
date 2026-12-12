@@ -83,8 +83,9 @@ Type `/board-sync setup` (or just start working; the agent runs setup the first 
 1. check that your tracker's MCP server is connected, and tell you how to connect it if not,
 2. list your boards and ask which one this repo uses (or offer to create one),
 3. suggest Areas from your board's labels, your folders, and your plan docs,
-4. write `.board-sync.yml` at the repo root. Commit it so your team and other agents use the same board,
-5. offer to import open items from planning docs.
+4. walk you through connecting GitHub to the board, then check it works,
+5. write `.board-sync.yml` at the repo root. Commit it so your team and other agents use the same board,
+6. offer to import open items from planning docs.
 
 The config looks like this:
 
@@ -119,12 +120,13 @@ ask_first: true                        # always ask before changing the board
 
 See [`examples/`](examples/) for a full Linear and Jira config.
 
-### 4. Turn on your tracker's GitHub link (once)
+### 4. Connect GitHub to your board (once)
 
-Setup reminds you of this.
+Setup walks you through this and then checks that it works. The agent can't click "Install" for you: it is a GitHub app install that only you can approve. Steps live in each tracker file:
+- Linear: [`trackers/linear.md` > Connect GitHub](skills/board-sync/trackers/linear.md)
+- Jira: [`trackers/jira.md` > Connect GitHub](skills/board-sync/trackers/jira.md)
 
-- **Linear:** Settings > Integrations > GitHub, add the repo. Then team Settings > Workflows & automations: PR opened → In Progress, PR merged → Done.
-- **Jira:** install "GitHub for Jira". Add an Automation rule: trigger "Pull request merged" → "Transition issue" to Done. Add a second rule for "Pull request created" → In Progress if you like.
+To check, the agent looks for a linked PR on a card (Linear) or runs the JQL `development[pullrequests].all > 0` (Jira).
 
 ---
 
@@ -137,6 +139,7 @@ The flow lives in `SKILL.md` and never names a tracker. Each tracker file maps t
 | Check connection | `whoami` | `atlassianUserInfo`, `getAccessibleAtlassianResources` |
 | List boards | `list_teams`, `list_projects` | `getVisibleJiraProjects` |
 | Create a board | `save_project` | not possible over MCP: the agent gives you the steps |
+| Check the GitHub link | `get_issue` (looks for a PR attachment) | `searchJiraIssuesUsingJql` with `development[pullrequests].all > 0` |
 | Set up Areas | `list_issue_labels`, `save_issue_label` | labels need no setup; components need an admin |
 | Find duplicates | `list_issues` with `query` | `searchJiraIssuesUsingJql` |
 | Create a card | `save_issue` (state Backlog, labels Area + Idea) | `createJiraIssue` (labels or components) |
@@ -169,7 +172,7 @@ examples/
 
 ### Add another tracker
 
-Copy `trackers/linear.md` to `trackers/<name>.md`, and fill in each section (Who am I, List boards, Create board, Save to config, Find, Create, Comment, List ideas, Promote / merge / cancel, Move, Link keyword, Partial link) with that tracker's tools. Then set `tracker: <name>` in your config. GitHub Projects and Asana are good next ones.
+Copy `trackers/linear.md` to `trackers/<name>.md`, and fill in each section (Who am I, List boards, Create board, Save to config, Connect GitHub, Verify GitHub link, Find, Create, Comment, List ideas, Promote / merge / cancel, Move, Link keyword, Partial link) with that tracker's tools. Then set `tracker: <name>` in your config. GitHub Projects and Asana are good next ones.
 
 ---
 
