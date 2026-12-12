@@ -82,6 +82,27 @@ GitHub for Atlassian also sent our two GitHub Actions runs to the card's Develop
 **Jira labels can't have spaces.**
 An Area like `Fit map` must be written `Fit-map` as a Jira label.
 
+## Building the skill pack
+
+**Small skills that share one folder need to travel together.**
+The pack splits into 8 skills, but only `board-sync/` holds the config template, setup, and tracker files. The others read `../board-sync/`. Copying one skill folder alone breaks it.
+→ Install by copying everything in `skills/`. `/board-sync doctor` checks that the folders sit side by side.
+
+**Write "Done when" on every card.**
+`done-check`, `clean`, and `release-notes` all read it. A card without criteria can only be closed on a guess.
+
+**JQL fails on a status name the project doesn't have.**
+`status = Blocked` returned an error on a simple Jira project with no Blocked status. Use `flagged is not EMPTY` for blocked cards, and check `listJiraStatuses` before you add a status name.
+
+**JQL `labels not in (...)` skips cards with no labels.**
+To find cards with no Area, write `labels is EMPTY OR labels not in (...)`.
+
+**Linear has no epics and doesn't say who moved a card.**
+Use a parent card with sub-issues (`parentId`) as the epic. `stateHistory` shows when a card moved but not who moved it, so the doctor compares the Done time with the PR's merge time.
+
+**Linear can't filter "not updated since".**
+`list_issues` filters by "updated after" only. To find stale cards, sort by `updatedAt` and keep the old ones.
+
 ## Repo hygiene
 
 **Check the repo name before you push.**

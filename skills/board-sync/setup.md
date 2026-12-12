@@ -40,7 +40,7 @@ Call the tracker file's **List boards** step. Then:
 Read the board's existing labels (tracker file's **One-time setup**). Suggest Areas from three places, in order:
 1. labels the board already has,
 2. the repo's top-level folders and README sections,
-3. headings in planning docs (see `import.md`).
+3. headings in planning docs (see the `spec-to-cards` skill, step "Find planning docs").
 
 Ask the user to confirm or edit the list. Keep it to 3–7 Areas. Create missing labels only after a yes.
 
@@ -58,4 +58,18 @@ Write `.board-sync.yml` at the repo root with the answers (see `config.example.y
 
 ## Step 7. Offer the next steps
 
-Offer to import planning docs (`import.md`): "I found ROADMAP.md and 2 more planning docs. Want me to turn their open items into cards?"
+Offer to import planning docs with the `spec-to-cards` skill: "I found ROADMAP.md and 2 more planning docs. Want me to turn their open items into cards?"
+
+## Doctor
+
+Run on `/board-sync doctor`, or when calls keep failing. Read only: change nothing. Report one line per check, with ✅ or ❌ and the fix for each ❌.
+
+1. **Config.** `.board-sync.yml` exists and has `tracker`, the board fields, and `areas`. ❌ → run setup.
+2. **Connector.** The tracker file's **Who am I** works. ❌ → setup step 2 (reconnect; Atlassian must use `/v2/mcp`).
+3. **Board.** The team, project, or Jira project in the config still exists (**List boards**). ❌ → it was renamed or deleted; pick it again.
+4. **Areas.** Each Area in `areas` exists as a label or component (**One-time setup**). ❌ → offer to create the missing ones (ask first).
+5. **GitHub link.** **Verify GitHub link** finds a PR on a card. ❌ → the GitHub app lost access to this repo; repeat **Connect GitHub**.
+6. **Auto-move.** Take the most recent card finished by a merged PR and read its history (tracker file's **Who moved it**). Moved by the integration or automation → ✅. Moved by a person, or still open after a merge → ❌: the move rule is off.
+7. **Skill files.** The other skills' folders sit next to this one (`../idea/`, `../done-check/`, and so on). ❌ → the install copied only `board-sync/`; copy the whole `skills/` folder.
+
+End with one line: "All good" or "2 things to fix: …".

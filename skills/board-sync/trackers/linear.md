@@ -39,7 +39,7 @@ Branch names: Linear links a PR when the card ID is in the branch name, the PR t
    Not linked:
    - The PR is older than the install: edit the PR description (add and remove a space). Linear re-reads it within a minute. Check again.
    - Still nothing: the repo is not in the Linear app's repo list (GitHub > Settings > Applications > Linear > Configure), or the ID's team prefix doesn't match.
-4. If no PR exists yet, say the check will run after the first PR (see SKILL.md step 5).
+4. If no PR exists yet, say the check will run after the first PR (see the core SKILL.md, rule 5).
 
 ## Find (duplicates)
 `list_issues` with `team`, `query` = key words from the title, and leave out completed and canceled cards.
@@ -59,7 +59,7 @@ The result has `id` (like ENG-31), `url`, and `gitBranchName`. Use `gitBranchNam
 - Merge: `save_issue` with `duplicateOf: <other ID>`.
 - Cancel: `save_issue` with `state: "Canceled"`.
 
-## Move (only for a sync-check fix)
+## Move (only for a clean fix)
 `save_issue` with `id` and `state` (for example "Done").
 
 ## Buckets
@@ -73,3 +73,37 @@ PR body: `Fixes ENG-31` (closes the card on merge).
 
 ## Partial link
 PR body: `Part of ENG-31` (links without closing).
+
+## Get card
+`get_issue` with `id` and fields `title, description, status, labels, attachments, parentId, url`. The `Done when` part is in `description`.
+
+## Create epic
+Linear has no epic type. Use a parent card: `save_issue` with `team`, `project`, `title`, `description`, `state: "Backlog"`, `labels: [<area>]`. Its ID is the epic.
+
+## Create child
+`save_issue` like **Create**, plus `parentId: <epic ID>`, and without `idea_label`. Linear shows children as sub-issues of the epic.
+
+## Create bug
+`save_issue` like **Create**, with `labels: [<area>, "Bug"]` instead of the idea label. If the team has no `Bug` label, ask, then `save_issue_label`.
+
+## Edit labels
+`save_issue` with `id`, `addLabels`, and `removeLabels`. Don't use `labels`: it replaces the whole set.
+
+## Recent moves
+`list_issues` with `team`, `project`, `updatedAt: <window start, ISO date or -P1D>`, and fields `title, status, startedAt, completedAt, canceledAt, assignee`. A card moved in the window when one of those dates falls inside it. For the exact path (Backlog → In Progress → Done), `get_issue` with fields `stateHistory`.
+
+## In progress and blocked
+- In progress: `list_issues` with `team`, `project`, `state: "started"`.
+- Blocked: cards with a `Blocked` label, or with an open `blockedBy` card (`get_issue` with `includeRelations: true`).
+
+## Done since
+`list_issues` with `team`, `project`, `completedAt: <ISO date>`, fields `title, description, labels, completedAt, attachments`.
+
+## Stale
+`list_issues` with `team`, `project`, `state: "started"` (then again with `state: "backlog"`), `orderBy: "updatedAt"`, fields `title, updatedAt`. There is no "updated before" filter: keep the cards whose `updatedAt` is older than the limit.
+
+## No Area
+`list_issues` with `team`, `project`, fields `title, labels, statusType`. Keep open cards (`statusType` not completed or canceled) whose labels hold none of the `areas`, or two of them.
+
+## Who moved it
+`get_issue` with fields `stateHistory, attachments`. Linear doesn't record who moved a card. If the card entered Done within a few minutes of its linked PR's merge time, the GitHub integration moved it.
