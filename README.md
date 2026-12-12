@@ -10,6 +10,7 @@ board-sync is an agent skill that fixes that:
 - **Links PRs to cards.** When you open a PR, it checks which cards the PR finishes and offers to link them, so your tracker moves the card for you.
 - **Flags drift.** Ask "is my board up to date?" and it lists merged work whose card is still open, and cards that went quiet.
 - **Imports your plans.** It finds roadmaps, plan docs, and TODO lists already in the repo and offers their open items as cards.
+- **Remembers the plan.** Cards sit in Now, Next, and Later buckets, and a roadmap page keeps the why, the order, what shipped, and the decisions. Ask "where am I?" for a five-line status.
 - **Sets itself up.** No board yet? It walks you through connecting Linear or Jira and can create the board. Several boards? It lists them and asks which one this repo belongs to.
 
 It never changes your board without a yes.
@@ -52,6 +53,7 @@ Works in any coding agent that reads Agent Skills (`SKILL.md`): **Claude Code, C
 | `/idea <text>` | Same as above, on purpose |
 | `/ideas` | Lists open idea cards by Area. You can promote, merge, or drop each one |
 | `/board-sync` | Lists merged work with open cards, and stale In Progress cards |
+| `/board-sync status` or "where am I?" | Five-line status: Now, just shipped, blocked, ideas waiting, drift |
 | `/board-sync setup` | Connects the tracker, picks or creates this repo's board, and writes the config |
 | `/board-sync import` | Finds roadmap, plan, and TODO docs and offers their open items as cards |
 
@@ -105,6 +107,7 @@ jira:
 areas: [Features, Evals, Bugs, Docs]   # the headers on your board; one per card
 idea_label: Idea                       # marks cards this skill created
 ask_first: true                        # always ask before changing the board
+roadmap_doc: Roadmap                   # the roadmap page the agent keeps up to date
 ```
 
 | Field | What it does |
@@ -117,6 +120,7 @@ ask_first: true                        # always ask before changing the board
 | `areas` | Your board's headers. Each card gets exactly one. Group your board by this to see them |
 | `idea_label` | Tags cards captured by the agent, so you can review them with `/ideas` |
 | `ask_first` | Keep `true`. The agent asks before every create, link, or move |
+| `roadmap_doc` | Name of the roadmap page: a Linear doc in the project, or a Confluence page (falls back to `ROADMAP.md`) |
 
 See [`examples/`](examples/) for a full Linear and Jira config.
 

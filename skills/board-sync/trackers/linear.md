@@ -62,6 +62,12 @@ The result has `id` (like ENG-31), `url`, and `gitBranchName`. Use `gitBranchNam
 ## Move (only for a sync-check fix)
 `save_issue` with `id` and `state` (for example "Done").
 
+## Buckets
+Project milestones named Now, Next, Later. Create with `save_milestone` (`project`, `name`) if missing, after a yes. Set a card's bucket with `save_issue` `milestone`.
+
+## Roadmap page
+A Linear document in the project. Find it with `list_documents` (`project`, `query: <roadmap_doc>`). Create with `save_document` (`project`, `title`). Edit with `save_document` `id` + `patch`, so the user's own edits stay.
+
 ## Link keyword
 PR body: `Fixes ENG-31` (closes the card on merge).
 
