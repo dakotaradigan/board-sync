@@ -1,0 +1,8 @@
+# Example: a Linear setup. Copy to your repo root as .board-sync.yml.
+tracker: linear
+linear:
+  team: DAK
+  project: AI Resume
+areas: [Evals, Chat, Fit map, MCP, Site]
+idea_label: Idea
+ask_first: true

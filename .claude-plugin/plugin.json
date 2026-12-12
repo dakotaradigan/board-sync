@@ -1,0 +1,9 @@
+{
+  "name": "board-sync",
+  "version": "0.1.0",
+  "description": "Keep your Linear or Jira board in sync with your coding agent: capture ideas as cards, group them by area, and link PRs to the cards they finish.",
+  "author": { "name": "Dakota Radigan", "url": "https://github.com/dakotaradigan" },
+  "repository": "https://github.com/dakotaradigan/board-sync",
+  "license": "MIT",
+  "keywords": ["linear", "jira", "skills", "project-management", "agent-skills"]
+}

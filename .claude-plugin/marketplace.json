@@ -1,0 +1,11 @@
+{
+  "name": "board-sync",
+  "owner": { "name": "Dakota Radigan" },
+  "plugins": [
+    {
+      "name": "board-sync",
+      "source": "./",
+      "description": "Keep your Linear or Jira board in sync with your coding agent: capture ideas as cards, group them by area, and link PRs to the cards they finish."
+    }
+  ]
+}

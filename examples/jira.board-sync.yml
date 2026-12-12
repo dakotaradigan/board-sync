@@ -1,0 +1,10 @@
+# Example: a Jira setup. Copy to your repo root as .board-sync.yml.
+tracker: jira
+jira:
+  site: yourcompany.atlassian.net
+  project: WEB
+  issue_type: Task
+  area_field: components
+areas: [Features, Evals, Bugs, Docs]
+idea_label: Idea
+ask_first: true
