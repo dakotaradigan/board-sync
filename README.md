@@ -9,6 +9,8 @@ board-sync is an agent skill that fixes that:
 - **Captures ideas.** When you say an idea, the agent asks once, then creates a card under the right heading.
 - **Links PRs to cards.** When you open a PR, it checks which cards the PR finishes and offers to link them, so your tracker moves the card for you.
 - **Flags drift.** Ask "is my board up to date?" and it lists merged work whose card is still open, and cards that went quiet.
+- **Imports your plans.** It finds roadmaps, plan docs, and TODO lists already in the repo and offers their open items as cards.
+- **Sets itself up.** No board yet? It walks you through connecting Linear or Jira and can create the board. Several boards? It lists them and asks which one this repo belongs to.
 
 It never changes your board without a yes.
 
@@ -50,6 +52,8 @@ Works in any coding agent that reads Agent Skills (`SKILL.md`): **Claude Code, C
 | `/idea <text>` | Same as above, on purpose |
 | `/ideas` | Lists open idea cards by Area. You can promote, merge, or drop each one |
 | `/board-sync` | Lists merged work with open cards, and stale In Progress cards |
+| `/board-sync setup` | Connects the tracker, picks or creates this repo's board, and writes the config |
+| `/board-sync import` | Finds roadmap, plan, and TODO docs and offers their open items as cards |
 
 ---
 
@@ -73,9 +77,16 @@ Works in any coding agent that reads Agent Skills (`SKILL.md`): **Claude Code, C
 - Linear: [Linear MCP](https://linear.app/docs/mcp)
 - Jira: [Atlassian Remote MCP](https://www.atlassian.com/platform/remote-mcp-server)
 
-### 3. Add a config file to your repo
+### 3. Run setup
 
-Create `.board-sync.yml` at your repo root. The agent offers to write it the first time if it is missing.
+Type `/board-sync setup` (or just start working; the agent runs setup the first time). It will:
+1. check that your tracker's MCP server is connected, and tell you how to connect it if not,
+2. list your boards and ask which one this repo uses (or offer to create one),
+3. suggest Areas from your board's labels, your folders, and your plan docs,
+4. write `.board-sync.yml` at the repo root. Commit it so your team and other agents use the same board,
+5. offer to import open items from planning docs.
+
+The config looks like this:
 
 ```yaml
 tracker: linear          # linear | jira
@@ -110,6 +121,8 @@ See [`examples/`](examples/) for a full Linear and Jira config.
 
 ### 4. Turn on your tracker's GitHub link (once)
 
+Setup reminds you of this.
+
 - **Linear:** Settings > Integrations > GitHub, add the repo. Then team Settings > Workflows & automations: PR opened → In Progress, PR merged → Done.
 - **Jira:** install "GitHub for Jira". Add an Automation rule: trigger "Pull request merged" → "Transition issue" to Done. Add a second rule for "Pull request created" → In Progress if you like.
 
@@ -121,7 +134,10 @@ The flow lives in `SKILL.md` and never names a tracker. Each tracker file maps t
 
 | Step | Linear MCP | Atlassian (Jira) MCP |
 |---|---|---|
-| Setup | `list_issue_labels`, `save_issue_label` | `getAccessibleAtlassianResources` (gets the cloud ID) |
+| Check connection | `whoami` | `atlassianUserInfo`, `getAccessibleAtlassianResources` |
+| List boards | `list_teams`, `list_projects` | `getVisibleJiraProjects` |
+| Create a board | `save_project` | not possible over MCP: the agent gives you the steps |
+| Set up Areas | `list_issue_labels`, `save_issue_label` | labels need no setup; components need an admin |
 | Find duplicates | `list_issues` with `query` | `searchJiraIssuesUsingJql` |
 | Create a card | `save_issue` (state Backlog, labels Area + Idea) | `createJiraIssue` (labels or components) |
 | Add a comment | `save_comment` | `addCommentToJiraIssue` |
@@ -140,6 +156,8 @@ The flow lives in `SKILL.md` and never names a tracker. Each tracker file maps t
   marketplace.json       # lets Claude Code install it from this repo
 skills/board-sync/
   SKILL.md               # the flow: spot, ask, dedupe, create, link, review, sync check
+  setup.md               # first run: connect, pick or create the board, write config
+  import.md              # turn roadmap, plan, and TODO docs into cards
   config.example.yml     # template for .board-sync.yml
   trackers/
     linear.md            # Linear MCP calls for each step
@@ -151,7 +169,7 @@ examples/
 
 ### Add another tracker
 
-Copy `trackers/linear.md` to `trackers/<name>.md`, and fill in each section (Find, Create, Comment, List ideas, Promote / merge / cancel, Move, Link keyword, Partial link) with that tracker's tools. Then set `tracker: <name>` in your config. GitHub Projects and Asana are good next ones.
+Copy `trackers/linear.md` to `trackers/<name>.md`, and fill in each section (Who am I, List boards, Create board, Save to config, Find, Create, Comment, List ideas, Promote / merge / cancel, Move, Link keyword, Partial link) with that tracker's tools. Then set `tracker: <name>` in your config. GitHub Projects and Asana are good next ones.
 
 ---
 

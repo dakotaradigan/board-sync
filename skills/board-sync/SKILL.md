@@ -1,6 +1,6 @@
 ---
 name: board-sync
-description: Keep a Linear or Jira board in sync with a coding session. Captures ideas as cards (after asking), groups them by area, links PRs to the cards they finish, and flags cards that fell behind the code. Use when the user voices an idea ("we should also", "later", /idea), starts work on a card, is about to open a PR, or asks about the board (/ideas, /board-sync).
+description: Keep a Linear or Jira board in sync with a coding session. Captures ideas as cards (after asking), groups them by area, links PRs to the cards they finish, and flags cards that fell behind the code. Use when the user voices an idea ("we should also", "later", /idea), starts work on a card, is about to open a PR, asks about the board (/ideas, /board-sync), or has no board set up yet. Also imports open items from roadmap and plan docs in the repo.
 ---
 
 # Board sync
@@ -9,7 +9,7 @@ Keep the user's board (Linear or Jira) up to date while they code: new ideas bec
 
 ## Setup
 
-Read `.board-sync.yml` at the repo root. If it is missing, copy `config.example.yml` from this skill, ask the user for the values, and write the file. See that example for every field.
+Read `.board-sync.yml` at the repo root. If it is missing, or the tracker isn't connected, or the user types `/board-sync setup`, follow `setup.md`. It connects the tracker, picks (or creates) the board for this repo, and writes the config.
 
 Then read the tracker file that matches `tracker:`:
 - `linear` → `trackers/linear.md`
@@ -17,7 +17,7 @@ Then read the tracker file that matches `tracker:`:
 
 That file says which tool to call for each step below (find, create, comment, list). This file says *what* to do. The tracker file says *how*.
 
-You need that tracker's MCP server connected. If it is not, tell the user and stop. Do not fake cards in a local file.
+If a tracker call fails because the MCP server is not connected, go to `setup.md` step 2. Never fake cards in a local file.
 
 ## 1. Spot an idea
 
@@ -72,7 +72,11 @@ Before opening a PR:
 
 On `/ideas` or "show my ideas": list open cards with the idea label, grouped by Area, oldest first. Offer per card: promote (remove the Idea label, set priority), merge into another card, or cancel.
 
-## 8. Sync check
+## 8. Import planning docs
+
+On `/board-sync import`, or when setup finds planning docs: follow `import.md`. It finds roadmaps, plans, and TODO lists in the repo and offers their open items as cards.
+
+## 9. Sync check
 
 On `/board-sync` or "is my board up to date?":
 1. Read recent merged work: `git log --merges --since="14 days ago" --oneline` on the default branch (or the merged PR list, if a GitHub tool is available).

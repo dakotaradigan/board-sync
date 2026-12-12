@@ -2,6 +2,18 @@
 
 Tools come from the Atlassian MCP server (https://mcp.atlassian.com/v2/mcp). Names below are the tool names it exposes.
 
+## Who am I
+`atlassianUserInfo`, then `getAccessibleAtlassianResources` for the site list. Works → connected. Several sites → ask which one.
+
+## List boards
+`getVisibleJiraProjects` for the site. Show each project's key and name. A Jira "board" here means a project.
+
+## Create board
+Atlassian MCP can't create Jira projects. Tell the user: in Jira, Projects > Create project > Scrum or Kanban, then give its key. Wait for the key.
+
+## Save to config
+`jira.site` = site URL, `jira.project` = project key. Ask for `jira.issue_type` from `getJiraProjectIssueTypesMetadata` (suggest Task).
+
 ## One-time setup
 - `getAccessibleAtlassianResources` to get the `cloudId` for `jira.site`. Use it on every call.
 - Areas: with `area_field: labels`, nothing to create (Jira makes labels on first use). With `area_field: components`, a project admin must create one component per Area first.
