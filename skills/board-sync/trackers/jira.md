@@ -71,7 +71,7 @@ The result has the key (like ABC-31). Branch name: `ABC-31-short-title`.
 - Merge: `executeWrite` → `createJiraIssueLink` with `linkType: "Duplicate"`, then cancel the duplicate.
 - Cancel: `transitionJiraIssue` with `targetStatus: {name: "<won't do status>"}`. Simple projects have no such status: ask, then use Done with a comment, or delete in Jira by hand.
 
-## Move (only for a sync-check fix)
+## Move (only for a clean fix)
 `transitionJiraIssue` with `targetStatus: {name: "<status>"}`. No transition lookup is needed; it returns the status the card landed in.
 
 ## Buckets
@@ -85,3 +85,38 @@ Put the key in the PR title and branch name: `ABC-31`. Jira has no closing keywo
 
 ## Partial link
 Mention the key in the PR body only ("Related: ABC-31") and leave it out of the title and branch, or skip the merge rule for this card.
+
+## Get card
+`getJiraIssue` with `issueIdOrKey` and `view: "evidence"`. The `Done when` part is in the description.
+
+## Create epic
+`createJiraIssue` with `issueType: "Epic"`, `projectKey`, `summary`, `description`, and the Area label (or component).
+
+## Create child
+`createJiraIssue` like **Create**, plus `parent: <epic key>`, and without `idea_label`. Works in team-managed and company-managed projects.
+
+## Create bug
+`createJiraIssue` like **Create**, with `issueType: "Bug"` and labels `[<area>]` (no idea label). If the project has no Bug type (check `listJiraProjectIssueTypesMetadata`), use `jira.issue_type` with a `Bug` label.
+
+## Edit labels
+`editJiraIssue` with the issue key and the new labels (or components).
+
+## Recent moves
+`searchJiraIssuesUsingJql` with `project = <project> AND status CHANGED AFTER <window start, like -1d or "2026-12-11">`, fields `summary, status, assignee`. For the exact path, `executeRead` → `listJiraIssueChangelogs`.
+
+## In progress and blocked
+- In progress: `project = <project> AND statusCategory = "In Progress"`.
+- Blocked: `project = <project> AND flagged is not EMPTY`. Add `OR status = "<name>"` only if the project has a blocked status: JQL fails on a status name the project doesn't have, so check `listJiraStatuses` first.
+
+## Done since
+`project = <project> AND statusCategory = Done AND resolved >= "<YYYY-MM-DD>" ORDER BY resolved DESC`, fields `summary, labels, description`.
+
+## Stale
+- `project = <project> AND statusCategory = "In Progress" AND updated <= -14d`
+- `project = <project> AND statusCategory = "To Do" AND updated <= -90d`
+
+## No Area
+With `area_field: labels`: `project = <project> AND statusCategory != Done AND (labels is EMPTY OR labels not in (<areas, comma-separated>))`. JQL's `not in` skips cards with no labels, so keep the `is EMPTY` part. Then check results for cards with two Areas. With components: use `component is EMPTY`.
+
+## Who moved it
+`executeRead` → `listJiraIssueChangelogs`. The status change's author is **Automation for Jira** when the rule moved it.

@@ -16,6 +16,6 @@ jira:
 
 # Shared
 areas: [Features, Evals, Bugs, Docs]   # the headers on your board; one per card
-idea_label: Idea                       # marks cards captured by this skill
-ask_first: true
-roadmap_doc: Roadmap                  # name of the roadmap page (Linear doc in the project, or Confluence page for Jira)                        # always ask before creating or linking
+idea_label: Idea                       # marks cards captured by the idea skill
+ask_first: true                        # always ask before changing the board
+roadmap_doc: Roadmap                   # roadmap page: a Linear doc in the project, or a Confluence page for Jira
