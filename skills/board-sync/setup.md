@@ -13,6 +13,7 @@ If `.board-sync.yml` names a tracker, use it. Otherwise ask:
 Call the tracker file's **Who am I** step.
 
 - **It works:** go to step 3.
+- **The tools exist but every call fails** (for example "We are having trouble completing this action"): retry once. Still failing: the connector may be on an old endpoint (Atlassian `/v1/mcp` is deprecated). Tell the user to remove it and add it again from the official source, then sign in.
 - **The tools are missing:** the MCP server is not connected. Tell the user how, in one short message, then stop and wait:
   - Linear: add the Linear MCP server (https://mcp.linear.app/mcp) in your agent's MCP settings and sign in.
   - Jira: add the Atlassian MCP server (https://mcp.atlassian.com/v2/mcp) and sign in.

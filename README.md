@@ -155,6 +155,12 @@ The flow lives in `SKILL.md` and never names a tracker. Each tracker file maps t
 
 ---
 
+## Lessons learned
+
+See [docs/LESSONS.md](docs/LESSONS.md) for real setup mistakes and fixes (GitHub link timing, automations, Jira key rules, connector issues).
+
+---
+
 ## Repo layout
 
 ```
@@ -169,6 +175,8 @@ skills/board-sync/
   trackers/
     linear.md            # Linear MCP calls for each step
     jira.md              # Atlassian MCP calls for each step
+docs/
+  LESSONS.md             # real setup problems and fixes
 examples/
   linear.board-sync.yml
   jira.board-sync.yml
