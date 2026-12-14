@@ -42,11 +42,11 @@ Branch names: Linear links a PR when the card ID is in the branch name, the PR t
 4. If no PR exists yet, say the check will run after the first PR (see the core SKILL.md, rule 5).
 
 ## Find (duplicates)
-`list_issues` with `team`, `query` = key words from the title, and leave out completed and canceled cards.
+`list_issues` with `team`, `query` = key words from the title, and fields `title, statusType, project`. `list_issues` has no "not done" filter, so drop results whose `statusType` is `completed` or `canceled` yourself. (A plain query returned the canceled welcome card "Set up your teams" as a match for "shared link".) Try two or three short queries: the search matches words, not meaning.
 
 ## Create
 `save_issue` with `team`, `project` (if set), `title`, `description`, `state: "Backlog"`, `labels: [<area>, <idea_label>]`.
-The result has `id` (like ENG-31), `url`, and `gitBranchName`. Use `gitBranchName` as the branch name when work starts.
+The result has `id` (like ENG-31), `url`, and `gitBranchName`. Use `gitBranchName` as the branch name when work starts. It may start with the user's name (`dakotaradigan/dak-32-share-a-chat`); keep it as is, Linear matches the ID anywhere in the name.
 
 ## Comment
 `save_comment` with the issue ID and the text.
@@ -97,7 +97,7 @@ Linear has no epic type. Use a parent card: `save_issue` with `team`, `project`,
 - Blocked: cards with a `Blocked` label, or with an open `blockedBy` card (`get_issue` with `includeRelations: true`).
 
 ## Done since
-`list_issues` with `team`, `project`, `completedAt: <ISO date>`, fields `title, description, labels, completedAt, attachments`.
+`list_issues` with `team`, `project`, `completedAt: <ISO date>`, fields `title, description, labels, completedAt`. `list_issues` can't return `attachments`; for the PR links, **Get card** each one with fields `attachments`.
 
 ## Stale
 `list_issues` with `team`, `project`, `state: "started"` (then again with `state: "backlog"`), `orderBy: "updatedAt"`, fields `title, updatedAt`. There is no "updated before" filter: keep the cards whose `updatedAt` is older than the limit.
