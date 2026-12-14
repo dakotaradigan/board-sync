@@ -138,6 +138,10 @@ Cards created after the work link their PR, but the branch name has no card ID. 
 **Silent bugs need a repro too.**
 `bug-capture` found 24 tests that CI never ran: CI only looked in `backend/tests`. No error, no stack trace. The repro is the gap itself: what CI runs against what the repo has.
 
+**A card ID in any PR links that PR to the card, and the card waits for it.**
+Our board-sync PR described the test and named the bug card in its body. Linear linked that PR to the card too. When the real fix merged, the card stayed In Progress: Linear waited for the second linked PR.
+→ Write a card ID only in the PR that does the card's work. In other PRs, describe the card in words.
+
 **Installs go stale.**
 The test repo still had the old one-skill install from before the pack. Nothing broke, so nobody noticed. → The doctor now compares the installed version with the latest release.
 
