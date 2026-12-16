@@ -14,6 +14,7 @@ From the error the user pasted, the failing test, or the CI log:
 - **Where**: the top frame in this repo's code (skip library frames): `file:line` and the function.
 - **How to reproduce**: the exact command or test (`pytest tests/test_rank.py::test_ties`), or the user steps. Run it once if it's quick and safe, to confirm it fails and to record the real output.
 - **Expected vs actual**: one line each.
+- **No error message?** Some bugs are silent: a test CI never runs, a check that never fires. Then the repro is the command that shows the gap (for example, CI's test command, and the count of tests it finds against the count in the repo).
 - **Context**: branch, commit (`git rev-parse --short HEAD`), and the CI run link if there is one.
 
 Strip secrets, tokens, emails, and customer data from logs before they go on a card.

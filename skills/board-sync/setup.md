@@ -71,5 +71,6 @@ Run on `/board-sync doctor`, or when calls keep failing. Read only: change nothi
 5. **GitHub link.** **Verify GitHub link** finds a PR on a card. ❌ → the GitHub app lost access to this repo; repeat **Connect GitHub**.
 6. **Auto-move.** Take the most recent card finished by a merged PR and read its history (tracker file's **Who moved it**). Moved by the integration or automation → ✅. Moved by a person, or still open after a merge → ❌: the move rule is off.
 7. **Skill files.** The other skills' folders sit next to this one (`../idea/`, `../done-check/`, and so on). ❌ → the install copied only `board-sync/`; copy the whole `skills/` folder.
+8. **Up to date.** Read `metadata.version` in `../board-sync/SKILL.md` and compare it with `version` in the latest `.claude-plugin/plugin.json` on github.com/dakotaradigan/board-sync. Older, or no version → ❌: copy `skills/` again. A single `board-sync/` folder that holds an `import.md` is the old one-skill install from before the pack.
 
 End with one line: "All good" or "2 things to fix: …".

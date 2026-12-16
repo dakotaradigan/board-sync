@@ -20,6 +20,8 @@ Search the repo (skip `node_modules`, `vendor`, `.git`, build output, and third-
 - Unchecked task lists (`- [ ]`). Skip checklists in reference or how-to docs (framework guides, templates); they describe a method, not open work.
 - Code comments `TODO`, `FIXME`, `HACK`: list them as one group; most are too small for a card.
 
+Read the top of each doc for a status line ("Status: historical", "implemented", "completed", "superseded", "archived"). Such a doc is a record, not open work: list it as "skipped: marked <status>" and don't turn its unchecked boxes into cards, unless the user asks.
+
 Show what you found before you read deeply:
 > I found 3 planning docs: docs/PRD-search.md (a spec), evals/PLAN.md (5 next steps), and 14 TODO comments. Which ones?
 
@@ -30,11 +32,13 @@ Show what you found before you read deeply:
 - One card per piece a person can finish and ship in a few days. Split by user-visible slice, not by layer ("Search returns results for exact names", not "Backend for search").
 - Each card gets `Done when:` as 2–5 checkable acceptance criteria, written so `done-check` can test them against a diff ("Empty query shows the 5 most recent items"). Copy criteria from the spec when it has them; don't invent product decisions. If the spec leaves a choice open, add it as an "Open question" line on the card instead of picking.
 - One Area per card. Order cards so the first one can ship alone.
+- **The feature may already be a card.** Run **Find** for the epic too. If a card already covers the whole feature (for example a one-line Now card "Add a pre-ship eval gate"), offer to use it as the epic and add the new cards under it, instead of marking the whole spec "already tracked".
+- **Bucket.** Put the epic and its cards in the same bucket (tracker file's **Buckets**): the one the user names, or the existing epic's bucket, or Later.
 
 **A roadmap, plan, or TODO doc** (many unrelated items): one card per open item, no epic, unless several items clearly belong to one feature.
 
 For every draft:
-- **Skip** items marked done or struck through, and items already shipped. Check `git log` for a matching commit or PR, and look in the code for the thing the item asks for.
+- **Skip** items marked done or struck through, and items already shipped. Check `git log` for a matching commit or PR, look in the code for the thing the item asks for, and check finished cards on the board (**Find** leaves them out, so search done cards too).
 - **Find** (duplicates). Mark matches "already tracked as ID".
 - If the doc is old or the item may already be done, say "status unclear".
 - `Source:` = the doc path and heading.
@@ -53,7 +57,7 @@ For every draft:
 
 ## 4. Create
 
-1. **Create epic**, then **Create child** for each card under it (tracker file). Without an epic, use **Create**.
+1. **Create epic** (or reuse the existing card), then **Create child** for each card under it (tracker file), each in the epic's bucket. Without an epic, use **Create**.
 2. Leave `idea_label` off: this is planned work, not a loose idea.
 3. Reply with the epic link and the card IDs in one short list.
 

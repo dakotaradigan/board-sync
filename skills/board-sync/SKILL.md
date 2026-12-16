@@ -1,6 +1,8 @@
 ---
 name: board-sync
 description: Core of the board-sync pack. Sets up a Linear or Jira board for this repo, checks the setup still works (doctor), gives a five-line status, keeps the roadmap page, and holds the shared config, rules, and tracker calls that the other board-sync skills use. Use on /board-sync, "set up my board", "is my board connected?", "where am I?", or when another board-sync skill finds no .board-sync.yml.
+metadata:
+  version: 0.3.0
 ---
 
 # Board sync (core)

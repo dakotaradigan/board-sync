@@ -16,7 +16,8 @@ Before you start, read `../board-sync/SKILL.md` for the config and the shared ru
 ## 2. Collect
 
 - **Done since** (tracker file) from the range start: finished cards with their Area, title, and description.
-- Merged PRs in the range: `git log <tag>..HEAD --merges --oneline` (or the GitHub tool). Match card IDs.
+- Merged PRs in the range, with their titles: the GitHub tool, or `git log <tag>..HEAD --merges --oneline` (merge commits often show only the branch name, so prefer PR titles).
+- Match cards to PRs two ways: card IDs in the PR's branch, title, or body, **and** the PR links on each card (**Get card**, `attachments`). Cards made after the work (backfilled) have the PR link but no ID in the branch.
 - Cross-check:
   - a merged PR with no card → list under "Other changes" from its title,
   - a Done card with no PR in the range → leave it out, unless the user says it shipped (it may have been closed by hand or shipped earlier).

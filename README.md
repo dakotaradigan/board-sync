@@ -123,7 +123,7 @@ roadmap_doc: Roadmap                   # the roadmap page the agent keeps up to 
 | `ask_first` | Keep `true`. The agent asks before every create, link, or move |
 | `roadmap_doc` | Name of the roadmap page: a Linear doc in the project, or a Confluence page (falls back to `ROADMAP.md`) |
 
-See [`examples/`](examples/) for a full Linear and Jira config.
+See [`examples/`](examples/) for a full Linear and Jira config. To try `spec-to-cards` on your own board, run it on [`examples/specs/share-a-chat.md`](examples/specs/share-a-chat.md), then cancel the cards it makes.
 
 ### 4. Connect GitHub to your board (once)
 
@@ -191,6 +191,7 @@ docs/
 examples/
   linear.board-sync.yml
   jira.board-sync.yml
+  specs/share-a-chat.md  # example spec to test spec-to-cards
 ```
 
 ### Add another tracker

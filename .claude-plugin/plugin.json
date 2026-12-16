@@ -1,6 +1,6 @@
 {
   "name": "board-sync",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Keep your Linear or Jira board in sync with your coding agent: capture ideas, turn specs into cards, check PRs against acceptance criteria, write standups and release notes, groom the board, and file bugs. Asks before every change.",
   "author": {
     "name": "Dakota Radigan",

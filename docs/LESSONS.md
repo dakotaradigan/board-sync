@@ -103,6 +103,48 @@ Use a parent card with sub-issues (`parentId`) as the epic. `stateHistory` shows
 **Linear can't filter "not updated since".**
 `list_issues` filters by "updated after" only. To find stale cards, sort by `updatedAt` and keep the old ones.
 
+## Write skills (live test on Linear, December 2026)
+
+We ran `spec-to-cards`, `clean`, `bug-capture`, `done-check`, and `release-notes` against a real board and repo.
+
+**Old plan docs say they are old. Read the banner.**
+The repo's biggest plan had 30+ unchecked boxes, but its first lines said "Status: historical, implemented". A naive import would have made 30 cards for shipped work.
+→ `spec-to-cards` reads the status line at the top of each doc and skips records.
+
+**Most repos have no open spec.**
+Every plan doc in our repo was finished. To test, we wrote an example spec (`examples/specs/share-a-chat.md`) with two planted traps: one item that already shipped and one already on the board. The skill caught both.
+→ Use the example spec to try the skill on your own board, then cancel the cards.
+
+**A spec's feature can already be one card.**
+Our Now card "Add a pre-ship eval gate" was the whole feature in one line. The skill would have said "already tracked" and stopped.
+→ Offer the existing card as the epic and add the pieces under it.
+
+**Child cards don't inherit the epic's bucket.**
+Linear sub-issues start with no milestone. → Set the same bucket on every card in the batch.
+
+**Linear search returns closed cards.**
+`list_issues` has no "not done" filter. Our duplicate search for "shared link" returned the canceled welcome card. → Ask for `statusType` and drop completed and canceled cards yourself.
+
+**Backfilled cards have no ID in git.**
+Cards created after the work link their PR, but the branch name has no card ID. Release notes that only read `git log` missed all 4 done cards.
+→ Match cards to PRs both ways: IDs in PRs, and PR links on cards.
+
+**Most PRs have no card. That's fine.**
+37 PRs merged in 14 days; 6 had a card. Release notes put the rest under each Area from the PR title. Don't make cards after the fact just to fill the notes.
+
+**Linear's branch name has your user name in front.**
+`gitBranchName` came back as `dakotaradigan/dak-32-share-a-chat`. Linear still matches the ID. Keep it as is.
+
+**Silent bugs need a repro too.**
+`bug-capture` found 24 tests that CI never ran: CI only looked in `backend/tests`. No error, no stack trace. The repro is the gap itself: what CI runs against what the repo has.
+
+**A card ID in any PR links that PR to the card, and the card waits for it.**
+Our board-sync PR described the test and named the bug card in its body. Linear linked that PR to the card too. When the real fix merged, the card stayed In Progress: Linear waited for the second linked PR.
+→ Write a card ID only in the PR that does the card's work. In other PRs, describe the card in words.
+
+**Installs go stale.**
+The test repo still had the old one-skill install from before the pack. Nothing broke, so nobody noticed. → The doctor now compares the installed version with the latest release.
+
 ## Repo hygiene
 
 **Check the repo name before you push.**
