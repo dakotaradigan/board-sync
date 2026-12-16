@@ -138,8 +138,12 @@ Cards created after the work link their PR, but the branch name has no card ID. 
 **Silent bugs need a repro too.**
 `bug-capture` found 24 tests that CI never ran: CI only looked in `backend/tests`. No error, no stack trace. The repro is the gap itself: what CI runs against what the repo has.
 
-**A card ID in any PR links that PR to the card, and the card waits for it.**
-Our board-sync PR described the test and named the bug card in its body. Linear linked that PR to the card too. When the real fix merged, the card stayed In Progress: Linear waited for the second linked PR.
+**Linear can take a minute or two to move a card after a merge.**
+Our fix PR merged at 06:02:15. We checked the card 5 seconds and 60 seconds later: still In Progress. We blamed a second linked PR. We were wrong: the card moved to Done at 06:03:30, 75 seconds after the merge, on its own.
+→ Wait 2 minutes before you call a card stuck. Then check `stateHistory`.
+
+**A card ID in any PR body links that PR to the card.**
+Our board-sync PR named the bug card while describing the test. Linear linked it to the card as a second PR. It didn't block the move, but the card now lists an unrelated PR.
 → Write a card ID only in the PR that does the card's work. In other PRs, describe the card in words.
 
 **Installs go stale.**
